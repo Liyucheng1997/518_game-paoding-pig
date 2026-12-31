@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { fleshMaterial, organMaterial, depthMat, shared } from './materials.js';
 import { matKind, FLESH } from './data.js';
+import { decode } from './codec.js';
 
 export async function fetchBuf(url, on) {
   const gz = import.meta.env.PROD; if (gz) url += 'z';   // 正式版的 .binz 是 gzip 压缩过的（见 vite.config.js）
@@ -32,7 +33,7 @@ export class Part {
 
 export async function loadPig(on) {
   const man = await (await fetch(import.meta.env.BASE_URL + 'assets/pig.json')).json();
-  const buf = await fetchBuf(import.meta.env.BASE_URL + 'assets/pig.bin', on);
+  const buf = await fetchBuf(import.meta.env.BASE_URL + 'assets/pig.bin', on); if (import.meta.env.PROD) decode(buf, man);
   const root = new THREE.Group(); const parts = new Map();
   for (const [id, e] of Object.entries(man.parts)) {
     const q = new Uint16Array(buf, e.pos, e.nv * 4), pos = new Float32Array(e.nv * 3);

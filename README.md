@@ -2,7 +2,7 @@
 
 网页 3D 游戏：亲手把一头整猪沿骨缝拆成二十四步，再到图谱里用透视、爆炸图、剖切看清每一个结构。
 
-**在线玩：https://liyucheng1997.github.io/518_game-paoding-pig/** （建议用电脑上的 Chrome 或 Edge；首次打开约下载 17 MB）
+**在线玩：https://liyucheng1997.github.io/518_game-paoding-pig/** （建议用电脑上的 Chrome 或 Edge；首次打开约下载 7 MB）
 
 本地玩：双击 `启动游戏.bat` （需要 Node.js）；开发时用 `npm run dev`，地址 http://localhost:5518 。
 
@@ -28,7 +28,7 @@
 ## 工程
 
 - `tools/build_pig.py` 生成全部模型：`sdf.py` 造型库，`body.py` 外形，`anatomy.py` 骨骼与脏器。改动后运行 `.venv/Scripts/python tools/build_pig.py`（约 1 分钟；依赖 numpy、scipy、scikit-image、fast-simplification）。改了外形要先删 `.venv/pigcache`。
-- `tools/build_noise.py` 生成材质用的三维泰森纹。
+- `tools/build_fonts.py` 裁剪书法字体；改了界面文字后要重跑，否则新字会显示成别的字体。
 - `src/materials.js`、`src/glsl.js` 材质；`game.js` 玩法与步骤；`atlas.js` 图谱；`workshop.js` 场景；`audio.js` 全部合成音效。
 - `tools/test/play.mjs` 用真实鼠标事件通关测试：`node tools/test/shot.mjs tools/test/play.mjs`（先启动 dev）。
 

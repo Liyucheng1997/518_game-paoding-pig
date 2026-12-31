@@ -1,3 +1,4 @@
+@font-face{font-family:'Zhi Mang Xing';src:url(./fonts/zhi-mang-xing.woff2) format('woff2');font-display:swap}@font-face{font-family:'Ma Shan Zheng';src:url(./fonts/ma-shan-zheng.woff2) format('woff2');font-display:swap}
 :root{--ink:#ece6d8;--dim:rgba(236,230,216,.62);--hair:rgba(236,230,216,.24);--red:#d8452e;--glass:rgba(9,12,15,.42);--ease:cubic-bezier(.2,.7,.2,1)}
 body.paper{--ink:#15211f;--dim:rgba(21,33,31,.68);--hair:rgba(21,33,31,.24);--red:#a8261a;--glass:rgba(214,226,218,.55)}
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#07080a;color:var(--ink);font:16px/1.6 "LXGW WenKai","Kaiti SC",KaiTi,serif;-webkit-font-smoothing:antialiased;user-select:none}
