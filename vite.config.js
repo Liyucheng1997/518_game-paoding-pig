@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { encode, decode } from './src/codec.js';
@@ -16,4 +17,6 @@ const packBins = () => ({
     }
   },
 });
-export default defineConfig({ base: './', plugins: [packBins()], server: { port: 5518, strictPort: true }, build: { target: 'esnext', chunkSizeWarningLimit: 2000 } });
+// 模型文件名不带哈希，用版本参数避免更新后新旧缓存混用
+const ver = createHash('sha1'); for (const f of ['public/assets/pig.bin', 'public/assets/pig.json', 'public/assets/vol.bin', 'src/codec.js']) ver.update(fs.readFileSync(f));
+export default defineConfig({ base: './', define: { __ASSET_V__: JSON.stringify(ver.digest('hex').slice(0, 8)) }, plugins: [packBins()], server: { port: 5518, strictPort: true }, build: { target: 'esnext', chunkSizeWarningLimit: 2000 } });

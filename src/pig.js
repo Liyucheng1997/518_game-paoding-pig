@@ -4,7 +4,7 @@ import { matKind, FLESH } from './data.js';
 import { decode } from './codec.js';
 
 export async function fetchBuf(url, on) {
-  const gz = import.meta.env.PROD; if (gz) url += 'z';   // 正式版的 .binz 是 gzip 压缩过的（见 vite.config.js）
+  const gz = import.meta.env.PROD; if (gz) url += 'z?v=' + __ASSET_V__;   // 正式版的 .binz 是 gzip 压缩过的（见 vite.config.js）
   const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   const total = +r.headers.get('content-length') || 0; const rd = r.body.getReader(); const ch = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; on?.(n, total); }
@@ -32,7 +32,7 @@ export class Part {
 }
 
 export async function loadPig(on) {
-  const man = await (await fetch(import.meta.env.BASE_URL + 'assets/pig.json')).json();
+  const man = await (await fetch(import.meta.env.BASE_URL + 'assets/pig.json?v=' + __ASSET_V__)).json();
   const buf = await fetchBuf(import.meta.env.BASE_URL + 'assets/pig.bin', on); if (import.meta.env.PROD) decode(buf, man);
   const root = new THREE.Group(); const parts = new Map();
   for (const [id, e] of Object.entries(man.parts)) {
