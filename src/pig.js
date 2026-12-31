@@ -3,10 +3,11 @@ import { fleshMaterial, organMaterial, depthMat, shared } from './materials.js';
 import { matKind, FLESH } from './data.js';
 
 export async function fetchBuf(url, on) {
+  const gz = import.meta.env.PROD; if (gz) url += 'z';   // 正式版的 .binz 是 gzip 压缩过的（见 vite.config.js）
   const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   const total = +r.headers.get('content-length') || 0; const rd = r.body.getReader(); const ch = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; on?.(n, total); }
-  const out = new Uint8Array(n); let o = 0; for (const c of ch) { out.set(c, o); o += c.length; } return out.buffer;
+  const out = new Uint8Array(n); let o = 0; for (const c of ch) { out.set(c, o); o += c.length; } return gz ? new Response(new Blob([out]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : out.buffer;
 }
 
 /** 一个可独立运动的部件：左右各一个实例，共用几何体 */

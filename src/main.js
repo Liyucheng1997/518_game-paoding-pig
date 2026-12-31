@@ -25,7 +25,7 @@ const bar = $('#load i'); const st = createStage($('#gl')); const rig = new Rig(
 shared.uSeal.value = new THREE.DataTexture(new Uint8Array(4), 1, 1); shared.uSeal.value.needsUpdate = true;
 const fonts = Promise.all([document.fonts.load('92px "Ma Shan Zheng"', '庖丁验讫肉'), document.fonts.load('200px "Zhi Mang Xing"', '游刃有余')]).catch(() => {});
 const vb = fetchBuf(import.meta.env.BASE_URL + 'assets/voro.bin').then((b) => { const t = new THREE.Data3DTexture(new Uint8Array(b), 128, 128, 128); t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.needsUpdate = true; shared.uVoro.value = t; });
-const pig = await loadPig((n, tot) => { bar.style.width = Math.min(92, n / (tot || 18e6) * 92) + '%'; }); await fonts; shared.uSeal.value = sealTexture(); st.scene.add(pig.root);
+const pig = await loadPig((n, tot) => { bar.style.width = Math.min(92, n / (tot || 9.4e6) * 92) + '%'; }); await fonts; shared.uSeal.value = sealTexture(); st.scene.add(pig.root);
 $('#load small').textContent = '正在磨刀'; await new Promise((r) => setTimeout(r, 30));
 const shop = buildWorkshop(st); for (const p of pig.parts.values()) if (!p.mesh.geometry.boundsTree) p.mesh.geometry.computeBoundsTree();
 

@@ -2,7 +2,9 @@
 
 网页 3D 游戏：亲手把一头整猪沿骨缝拆成二十四步，再到图谱里用透视、爆炸图、剖切看清每一个结构。
 
-双击 `启动游戏.bat` 即可玩（需要 Node.js）；开发时用 `npm run dev`，地址 http://localhost:5518 。
+**在线玩：https://liyucheng1997.github.io/518_game-paoding-pig/** （建议用电脑上的 Chrome 或 Edge；首次打开约下载 17 MB）
+
+本地玩：双击 `启动游戏.bat` （需要 Node.js）；开发时用 `npm run dev`，地址 http://localhost:5518 。
 
 ## 入坊执刀
 
